@@ -83,6 +83,10 @@ def complete(messages: list[dict], tracer: Tracer, *, purpose: str,
                     body["max_tokens"] = max_tokens + 400
                 resp = client.post(url, headers={"Authorization": f"Bearer {key}"}, json=body,
                                    timeout=min(config.LLM_TIMEOUT_SECONDS, remaining))
+                if resp.status_code == 404 and provider == "gemini" and not model.startswith("models/"):
+                    body["model"] = "models/" + model  # some Gemini endpoints want the full resource name
+                    resp = client.post(url, headers={"Authorization": f"Bearer {key}"}, json=body,
+                                       timeout=min(config.LLM_TIMEOUT_SECONDS, max(remaining - 1, 1)))
                 ms = (time.perf_counter() - t0) * 1000
                 if resp.status_code == 429:
                     retry = _retry_after(resp)

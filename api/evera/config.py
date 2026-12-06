@@ -53,10 +53,10 @@ GEMINI_URL = os.getenv(
 )
 # Order matters: the first model is tried first, then the next on failure.
 GROQ_MODELS = [m.strip() for m in os.getenv(
-    "GROQ_MODELS", "llama-3.3-70b-versatile,openai/gpt-oss-120b,llama-3.1-8b-instant"
+    "GROQ_MODELS", "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b"
 ).split(",") if m.strip()]
 GEMINI_MODELS = [m.strip() for m in os.getenv(
-    "GEMINI_MODELS", "gemini-2.5-flash,gemini-2.5-flash-lite"
+    "GEMINI_MODELS", "gemini-flash-latest,gemini-flash-lite-latest"
 ).split(",") if m.strip()]
 LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "8"))
 LLM_TOTAL_BUDGET_SECONDS = float(os.getenv("LLM_TOTAL_BUDGET_SECONDS", "15"))  # whole chain, per call
