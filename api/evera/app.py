@@ -311,6 +311,21 @@ def meta():
     }
 
 
+@app.get("/api/health/llm")
+def health_llm():
+    """Sends one tiny prompt through the fallback chain and shows which models answered."""
+    from .core.tracing import Tracer
+    t = Tracer(None, None)
+    try:
+        r = llm.complete([{"role": "user", "content": "Reply with the single word: ok"}], t,
+                         purpose="health_check", max_tokens=5)
+        answered = f"{r.provider}/{r.model}"
+    except llm.LLMUnavailable:
+        answered = None
+    return {"answered_by": answered,
+            "attempts": [{"detail": s["detail"], "status": s["status"], "ms": s["latency_ms"]} for s in t.steps]}
+
+
 @app.get("/api/health")
 def health():
     db_ok = True

@@ -27,7 +27,8 @@ PKT = timezone(timedelta(hours=5), name="PKT")
 
 # --- Database -------------------------------------------------------------
 # Neon gives a URL like postgresql://user:pass@host/db?sslmode=require
-_db_url = os.getenv("DATABASE_URL", "").strip()
+_db_url = next((os.getenv(k, "").strip() for k in
+                ("DATABASE_URL", "POSTGRES_URL", "STORAGE_URL", "DATABASE_URL_UNPOOLED") if os.getenv(k, "").strip()), "")
 if _db_url.startswith("postgres://"):
     _db_url = "postgresql://" + _db_url[len("postgres://"):]
 if _db_url.startswith("postgresql://"):
