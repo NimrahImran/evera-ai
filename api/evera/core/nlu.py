@@ -84,7 +84,7 @@ AREA_ALIASES: list[tuple[str, str]] = [
     (r"\bdha\b|defen[cs]e", "DHA"),
     (r"clifton", "Clifton"),
     (r"saddar|sadar", "Saddar"),
-    (r"pechs|p\.e\.c\.h\.s", "PECHS"),
+    (r"pechs|p\.e\.c\.h\.s|shah?ra[h]?[- ]?e[- ]?faisal|sharah[- ]?e[- ]?faisal|tariq road|bahadurabad|karsaz|nursery", "PECHS"),
     (r"lyari|liyari", "Lyari"),
     (r"malir", "Malir"),
     (r"korangi", "Korangi"),

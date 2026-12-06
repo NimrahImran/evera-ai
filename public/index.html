@@ -6,7 +6,7 @@
 <title>Evera — One chat. Every service.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/evera.css">
 <meta name="description" content="Evera: one chat for every service. A multi-agent AI concierge built for Sahulat by Nimra Imran.">
 <style>
@@ -44,7 +44,7 @@ nav{position:relative;z-index:10;display:flex;align-items:center;justify-content
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);backdrop-filter:blur(6px)}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);transition:background 1.2s}
-h1{font-family:Sora,Inter,system-ui,sans-serif;font-weight:600;font-size:clamp(44px,6.6vw,92px);line-height:1.02;letter-spacing:-.035em;text-align:center;margin-top:22px}
+h1{font-family:Sora,Inter,system-ui,sans-serif;font-weight:600;font-size:clamp(38px,min(6.2vw,10.5vh),88px);line-height:1.02;letter-spacing:-.035em;text-align:center;margin-top:22px}
 h1 .grad{background:linear-gradient(100deg,var(--ink) 10%,var(--accent) 60%,var(--ink) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;
   background-size:200% 100%;animation:sheen 8s linear infinite}
 @keyframes sheen{to{background-position:-200% 0}}
@@ -161,9 +161,10 @@ section.block{position:relative;z-index:5;max-width:1180px;margin:0 auto;padding
 .trust span{font-size:13px;color:var(--muted);line-height:1.55}
 .cta{margin:90px auto 0;max-width:1180px;padding:0 32px;position:relative;z-index:5}
 .cta .box{border-radius:28px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
-.cta .box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,var(--glow),transparent 60%)}
+.cta .box::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 120%,var(--glow),transparent 60%)}
 .cta h2{font-family:var(--display);font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;position:relative}
 .cta p{color:var(--muted);margin:12px 0 26px;position:relative}
+.cta .btn{position:relative;z-index:1}
 footer{position:relative;z-index:5;max-width:1180px;margin:70px auto 0;padding:28px 32px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px}
 footer b{color:var(--ink);font-weight:600;letter-spacing:.06em}
 footer nav{all:unset;display:flex;gap:22px}
@@ -177,7 +178,6 @@ footer nav{all:unset;display:flex;gap:22px}
   .links a{padding:12px 14px;border-radius:12px;font-size:15px}
   .links a:hover{background:rgba(255,255,255,.05)}
   .m-only{display:inline-flex;margin-top:6px}
-  .logo .sig{font-size:40px}
   section.block{padding:80px 20px 10px}
   .team{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps,.trust{grid-template-columns:1fr}
@@ -185,6 +185,23 @@ footer nav{all:unset;display:flex;gap:22px}
   footer{padding:24px 20px 100px;flex-direction:column;align-items:flex-start}
 }
 @media (max-width:420px){.team{grid-template-columns:1fr 1fr;gap:10px}.member{padding:12px}.member p{display:none}}
+
+@media (min-width:981px){
+  .hero{min-height:auto;padding-bottom:30px}
+  .stage{display:grid;grid-template-columns:minmax(250px,310px) minmax(0,1fr) minmax(230px,290px);align-items:center;gap:26px;height:auto;margin:10px 0 0}
+  .stage .col{display:flex;flex-direction:column;gap:16px;position:relative;z-index:6}
+  .stage .bubble{position:relative;left:auto;right:auto;top:auto;width:auto;max-width:none}
+  .stage .right{align-items:flex-end}
+  .agent{position:relative;left:auto;bottom:auto;transform:none;width:100%;max-width:min(560px,64vh);margin:0 auto}
+  .intro p{margin-top:6px}
+  .stats{position:static;justify-content:flex-end;margin-top:6px}
+  .switch{grid-column:1/-1;position:relative;left:auto;bottom:auto;transform:none;justify-self:center;margin-top:6px}
+}
+@media (max-width:980px){
+  .stage .col{display:contents}
+  .agent{order:1}.b-main{order:2}.switch{order:3}.intro{order:4}
+  .intro{text-align:center}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -208,6 +225,19 @@ footer nav{all:unset;display:flex;gap:22px}
   </div>
 
   <section class="stage" id="agents">
+    <div class="col left">
+    <div class="bubble b-main" id="bMain">
+      <span class="tag" id="tag"></span>
+      <h3 id="name"></h3>
+      <p id="desc"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+      <div class="intro">
+        <p>Five AI agents work as one team. Every booking and payment waits for your clear "yes", and every step is traced.</p>
+        <a class="btn solid" href="chat.html">Start chatting <span aria-hidden="true">→</span></a>
+        <div class="credit">Built for Sahulat · by <b>NIMRA IMRAN</b></div>
+      </div>
+    </div>
     <div class="agent" id="agent">
       <div class="ring"></div><div class="ring r2"></div>
       <div class="float" id="tilt">
@@ -219,31 +249,19 @@ footer nav{all:unset;display:flex;gap:22px}
       </div>
     </div>
 
-    <div class="bubble b-main" id="bMain">
-      <span class="tag" id="tag"></span>
-      <h3 id="name"></h3>
-      <p id="desc"></p>
-      <div class="chips" id="chips"></div>
-    </div>
+    <div class="col right">
     <div class="bubble b-tool" id="bTool">
       <span class="dot" id="toolIcon"></span>
       <div><small>Now running</small><strong id="tool"></strong></div>
     </div>
     <div class="bubble b-say" id="bSay"><small>You</small><span id="say"></span></div>
 
-    <div class="bottom">
-      <div class="intro">
-        <p>Five AI agents work as one team. Every booking and payment waits for your clear "yes", and every step is traced.</p>
-        <a class="btn solid" href="chat.html">Start chatting <span aria-hidden="true">→</span></a>
-        <div class="credit">Built for Sahulat · by <b>NIMRA IMRAN</b></div>
-      </div>
       <div class="stats">
         <div class="stat"><strong>180</strong><span>providers</span></div>
         <div class="stat"><strong>5</strong><span>AI agents</span></div>
         <div class="stat"><strong>12</strong><span>Karachi areas</span></div>
       </div>
     </div>
-
     <div class="switch" id="switch"></div>
   </section>
 </main>
@@ -263,7 +281,6 @@ footer nav{all:unset;display:flex;gap:22px}
 
 <section class="block" id="how">
   <span class="kicker">How it works</span>
-  <h2>Ask. Confirm. Done.</h2>
   <p class="lead">Write the way you speak, in English or Roman Urdu. Evera finds real providers with free slots and never charges without asking.</p>
   <div class="steps">
     <div class="step glass"><span class="n">1</span><h3>Ask in your words</h3><p>Evera picks up the service, area, day and time from one message.</p><div class="say">DHA mein kal subah AC repair chahiye</div></div>

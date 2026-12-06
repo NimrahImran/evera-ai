@@ -41,6 +41,7 @@ DATABASE_URL = _db_url or f"sqlite:///{_local_db}"
 # --- Auth -----------------------------------------------------------------
 AUTH_SECRET = os.getenv("AUTH_SECRET", "dev-only-secret-change-me")
 TOKEN_TTL_HOURS = int(os.getenv("TOKEN_TTL_HOURS", "72"))
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
 
 # --- LLM providers --------------------------------------------------------
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()

@@ -285,5 +285,14 @@ def test_profile_rename_pin_delete(client, user):
 
 def test_location_ip_fallback(client):
     r = client.get("/api/location/ip", headers={"x-vercel-ip-latitude": "24.86", "x-vercel-ip-longitude": "67.06"}).json()
-    assert r["area"] == "PECHS" and r["source"] == "ip"
+    assert r["area"] is None and r["source"] == "ip" and r["in_service_area"]
     assert client.get("/api/location/ip").json()["area"] is None
+
+
+def test_shahrah_e_faisal_maps_to_pechs(client):
+    assert client.post("/api/location/resolve", json={"lat": 24.8615, "lon": 67.0608}).json()["area"] == "PECHS"
+    assert nlu.find_area("shahrah-e-faisal par hoon") == "PECHS"
+
+
+def test_google_login_not_configured(client):
+    assert client.post("/api/auth/google", json={"credential": "x"}).status_code == 503

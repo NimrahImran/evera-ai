@@ -6,7 +6,7 @@
 <title>About · Evera</title>
 <meta name="description" content="How Evera works: five AI agents, guardrails, tracing and evaluation. Built for Sahulat by Nimra Imran.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/evera.css">
 <style>
 body{background:radial-gradient(1000px 500px at 50% -10%,rgba(201,163,92,.14),transparent 60%),var(--bg)}
@@ -38,7 +38,7 @@ td.pass{color:var(--ok);font-weight:600}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .stack span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:#D6D7DC}
 .maker{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-radius:26px;padding:30px}
-.maker .sig{font-size:64px}
+.maker-name{font-family:var(--display);font-size:40px;font-weight:600;letter-spacing:-.03em;background:linear-gradient(120deg,#F6E3B4,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 footer{max-width:1100px;margin:60px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer b{color:var(--ink);letter-spacing:.06em}
 @media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.flow .arrow{display:none}
@@ -62,7 +62,7 @@ footer b{color:var(--ink);letter-spacing:.06em}
       <div class="tile glass"><div class="num">5<small>AI agents</small></div></div>
       <div class="tile glass"><div class="num">180<small>listed providers</small></div></div>
       <div class="tile glass"><div class="num">10/10<small>evaluation scenarios passed</small></div></div>
-      <div class="tile glass"><div class="num">25<small>automated tests</small></div></div>
+      <div class="tile glass"><div class="num">29<small>automated tests</small></div></div>
     </div>
   </section>
 
@@ -144,7 +144,7 @@ footer b{color:var(--ink);letter-spacing:.06em}
 
   <section>
     <div class="maker glass">
-      <span class="logo"><span class="sig">Nimra Imran</span></span>
+      <span class="maker-name">Nimra Imran</span>
       <div><b style="font-family:var(--display);font-size:18px">Designed and built by NIMRA IMRAN</b><p style="color:var(--muted);margin-top:6px;line-height:1.6">FemHack 2026 · Artificial Intelligence and Data Science, Final level. Built with Claude as an AI coding assistant, as declared in the project README.</p></div>
     </div>
   </section>

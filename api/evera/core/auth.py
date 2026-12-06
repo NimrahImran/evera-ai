@@ -15,7 +15,9 @@ import time
 
 from sqlalchemy import insert, select
 
-from ..config import AUTH_SECRET, STARTING_WALLET_PKR, TOKEN_TTL_HOURS
+import httpx
+
+from ..config import AUTH_SECRET, GOOGLE_CLIENT_ID, STARTING_WALLET_PKR, TOKEN_TTL_HOURS
 from .db import get_engine, new_id, now, users, wallets
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
@@ -128,3 +130,24 @@ def public_user(row) -> dict:
         "id": row["id"], "email": row["email"], "name": row["name"],
         "is_guest": bool(row["is_guest"]), "area": row["area"], "language": row["language"],
     }
+
+
+def google_login(credential: str) -> dict:
+    """Verify a Google ID token with Google, then log in or create the matching user."""
+    if not GOOGLE_CLIENT_ID:
+        raise AuthError("Google sign-in is not set up yet.", 503)
+    try:
+        r = httpx.get("https://oauth2.googleapis.com/tokeninfo", params={"id_token": credential}, timeout=8)
+        info = r.json() if r.status_code == 200 else {}
+    except (httpx.HTTPError, ValueError):
+        raise AuthError("Couldn't reach Google. Try again.", 502) from None
+    if info.get("aud") != GOOGLE_CLIENT_ID or info.get("iss") not in ("accounts.google.com", "https://accounts.google.com") \
+            or str(info.get("email_verified")).lower() != "true" or not info.get("email"):
+        raise AuthError("Google sign-in failed. Try again.", 401)
+    email = info["email"].strip().lower()
+    name = (info.get("name") or email.split("@")[0])[:60]
+    with get_engine().begin() as conn:
+        row = conn.execute(select(users).where(users.c.email == email)).mappings().first()
+        if row:
+            return public_user(row)
+        return _create_user(conn, email=email, name=name, password_hash=None, is_guest=False)

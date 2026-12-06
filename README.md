@@ -63,7 +63,7 @@ Without `DATABASE_URL` a local SQLite file is used.
 
 ## Tests and evaluation
 ```bash
-python -m pytest -q tests      # 25 automated tests
+python -m pytest -q tests      # 29 automated tests
 python eval/run_eval.py        # 10 scenarios → eval/eval_report.md
 ```
 Current report: 10/10 in rule-based mode (no LLM key in the build environment). Re-run with keys for live latency and tokens.
@@ -71,7 +71,7 @@ Current report: 10/10 in rule-based mode (no LLM key in the build environment). 
 ## Deploy on Vercel
 1. Push this folder to GitHub, then Vercel → Add New → Project → import the repo (Framework: Other).
 2. Vercel → Storage → Create → **Neon Postgres** → connect to the project (adds `DATABASE_URL`).
-3. Settings → Environment Variables: `GROQ_API_KEY`, `GEMINI_API_KEY`, `AUTH_SECRET` (any long random text).
+3. Settings → Environment Variables: `GROQ_API_KEY`, `GEMINI_API_KEY`, `AUTH_SECRET` (any long random text), optional `GOOGLE_CLIENT_ID` for Continue with Google.
 4. Deploy. Check `https://<your-app>.vercel.app/api/health`: `database: postgres`, `llm_enabled: true`.
 
 ## Known limitations

@@ -6,7 +6,7 @@
 <title>Chat · Evera</title>
 <meta name="description" content="Chat with Evera, the multi-agent concierge built for Sahulat.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/evera.css">
 <style>
 html,body{height:100%;overflow:hidden}
@@ -252,6 +252,7 @@ select.field option{background:#14151B}
       <div class="err" id="authErr" role="alert"></div>
       <button class="btn solid full" id="authSubmit" type="submit">Sign in</button>
     </form>
+    <div id="googleWrap" hidden><div class="or">or</div><div id="googleBtn" style="display:flex;justify-content:center;min-height:44px"></div></div>
     <div class="or">or</div>
     <button class="btn full" id="guestBtn">Continue as guest</button>
   </div>

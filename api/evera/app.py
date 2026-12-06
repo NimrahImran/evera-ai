@@ -43,6 +43,10 @@ class LoginIn(BaseModel):
     password: str = Field(max_length=128)
 
 
+class GoogleIn(BaseModel):
+    credential: str = Field(max_length=4096)
+
+
 class Selection(BaseModel):
     provider_id: str = Field(max_length=8)
     date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
@@ -115,6 +119,16 @@ def login(body: LoginIn):
         log_event("auth.login_failed")
         raise HTTPException(exc.status, exc.message) from exc
     log_event("auth.login", user_id=user["id"])
+    return _auth_response(user)
+
+
+@app.post("/api/auth/google")
+def google(body: GoogleIn):
+    try:
+        user = auth.google_login(body.credential)
+    except auth.AuthError as exc:
+        raise HTTPException(exc.status, exc.message) from exc
+    log_event("auth.google", user_id=user["id"])
     return _auth_response(user)
 
 
@@ -293,6 +307,7 @@ def meta():
         "services": [{"service_id": s.service_id, "name": s.name, "category": s.category,
                       "min_price": s.min_price, "max_price": s.max_price} for s in services().values()],
         "session_spend_limit": config.SESSION_SPEND_LIMIT_PKR,
+        "google_client_id": config.GOOGLE_CLIENT_ID or None,
     }
 
 

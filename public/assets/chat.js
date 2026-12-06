@@ -83,6 +83,23 @@ $("authForm").onsubmit = async e => {
 $("guestBtn").onclick = async () => {
   try { await signedIn(await api("/auth/guest", { method: "POST" })); } catch (ex) { $("authErr").textContent = ex.message; }
 };
+function setupGoogle(clientId) {
+  if (!clientId || setupGoogle.done) return;
+  setupGoogle.done = true;
+  const sc = document.createElement("script");
+  sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+  sc.onload = () => {
+    try {
+      google.accounts.id.initialize({ client_id: clientId, callback: async r => {
+        try { await signedIn(await api("/auth/google", { method: "POST", body: { credential: r.credential } })); }
+        catch (ex) { $("authErr").textContent = ex.message; }
+      } });
+      google.accounts.id.renderButton($("googleBtn"), { theme: "filled_black", size: "large", shape: "pill", text: "continue_with", width: 320 });
+      $("googleWrap").hidden = false;
+    } catch { /* Google script blocked: email sign-in still works */ }
+  };
+  document.head.append(sc);
+}
 async function signedIn(data) {
   S.token = data.token; localStorage.setItem("evera_token", data.token);
   $("authModal").classList.remove("open");
@@ -113,7 +130,7 @@ function setWallet(b) { $("walletText").textContent = pkr(b); }
 function setArea(area, how) {
   S.area = area;
   if (area) localStorage.setItem("evera_area", area);
-  $("locText").textContent = area ? area + (how === "gps" ? " · detected" : how === "ip" ? " · nearby" : "") : "Choose area";
+  $("locText").textContent = area ? area + (how === "gps" ? " · detected" : how === "approx" ? " · approx" : "") : "Choose area";
   $("locPill").classList.toggle("warn", !area);
 }
 async function detectLocation() {
@@ -122,19 +139,23 @@ async function detectLocation() {
   const gps = await new Promise(resolve => {
     if (!navigator.geolocation) return resolve(null);
     navigator.geolocation.getCurrentPosition(p => resolve(p.coords), () => resolve(null),
-      { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 });
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 });
   });
   try {
     if (S.area) return;
     if (gps) {
       const r = await api("/location/resolve", { method: "POST", body: { lat: gps.latitude, lon: gps.longitude } });
-      if (r.area && !S.area) return setArea(r.area, "gps");
+      if (r.area && !S.area) {
+        if (gps.accuracy > 2500) { setArea(r.area, "approx"); toast(`Your location looks approximate. Nearest area: ${r.area}. Tap it to change.`); return; }
+        return setArea(r.area, "gps");
+      }
     }
     if (S.area) return;                                  // user already chose or told us an area
     const ip = await api("/location/ip");               // fallback when GPS is blocked or unavailable
     if (S.area) return;
-    if (ip.area) return setArea(ip.area, "ip");
-    setArea(null); toast(ip.message || "Choose your area to see nearby providers.");
+    setArea(null);
+    toast(ip.message || "Choose your area to see nearby providers.");
+    if (!inner.querySelector(".msg")) areaPanel();
   } catch { setArea(null); }
 }
 function areaPanel() {
@@ -470,10 +491,10 @@ $("openSettings").onclick = () => {
 /* ---------------------------------------------------------------- boot */
 async function boot() {
   renderWelcome();
+  fetch("/api/meta").then(r => r.json()).then(m => { S.areas = m.areas; setupGoogle(m.google_client_id); }).catch(() => {});
   if (!S.token) { openAuth(new URLSearchParams(location.search).get("auth") === "signup" ? "signup" : "login"); return; }
   try {
     await loadMe();
-    fetch("/api/meta").then(r => r.json()).then(m => { S.areas = m.areas; }).catch(() => {});
     renderWelcome(); await loadSessions(); loadChain(); detectLocation();
     const q = new URLSearchParams(location.search).get("q"); if (q) send(q);
   } catch { /* api() already handled 401 */ }
