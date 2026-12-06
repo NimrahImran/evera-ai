@@ -7,6 +7,8 @@ A multi-agent AI concierge built for **Sahulat** · FemHack 2026 · AI & Data Sc
 
 **Designed and built by NIMRA IMRAN**
 
+**Live:** https://evera-ai.vercel.app
+
 ![Evera hero](docs/screenshots/hero.jpg)
 
 </div>
