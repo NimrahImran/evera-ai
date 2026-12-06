@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · Evera</title>
+<meta name="description" content="How Evera works: five AI agents, guardrails, tracing and evaluation. Built for Sahulat by Nimra Imran.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/evera.css">
+<style>
+body{background:radial-gradient(1000px 500px at 50% -10%,rgba(201,163,92,.14),transparent 60%),var(--bg)}
+nav.top{max-width:1100px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+nav.top .links{display:flex;gap:10px}
+main{max-width:1100px;margin:0 auto;padding:30px 24px 40px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-size:clamp(34px,5vw,58px);letter-spacing:-.035em;line-height:1.05;margin:14px 0}
+h2{font-family:var(--display);font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0 0 10px}
+.lead{color:var(--muted);font-size:17px;line-height:1.65;max-width:700px}
+section{margin-top:80px}
+.grid{display:grid;gap:14px;margin-top:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{border-radius:20px;padding:22px}
+.tile b{display:block;font-family:var(--display);font-size:16px;margin-bottom:8px}
+.tile p,.tile li{color:var(--muted);font-size:14px;line-height:1.6}
+.tile ul{padding-left:18px;margin-top:6px}
+.num{font-family:var(--display);font-size:38px;font-weight:600;letter-spacing:-.03em}
+.num small{font-size:14px;color:var(--muted);font-weight:400;display:block;letter-spacing:0;margin-top:2px}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:24px}
+.flow .node{flex:1 1 150px;border-radius:16px;padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.flow .node span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.flow .node p{font-size:13.5px;color:#D6D7DC;line-height:1.5}
+.flow .arrow{display:grid;place-items:center;color:var(--faint)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:20px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--faint);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+td.pass{color:var(--ok);font-weight:600}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stack span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:#D6D7DC}
+.maker{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-radius:26px;padding:30px}
+.maker .sig{font-size:64px}
+footer{max-width:1100px;margin:60px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer b{color:var(--ink);letter-spacing:.06em}
+@media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.flow .arrow{display:none}
+  nav.top .links .hide-m{display:none}}
+@media (max-width:480px){.g3,.g4{grid-template-columns:1fr}main{padding:20px 18px}table{font-size:12.5px}th:nth-child(2),td:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<nav class="top">
+  <a href="index.html" class="logo" aria-label="Evera home"><span class="sig">Evera</span><span class="sub">Concierge</span></a>
+  <div class="links"><a class="btn hide-m" href="index.html">Home</a><a class="btn solid" href="chat.html">Open chat</a></div>
+</nav>
+
+<main>
+  <span class="kicker">About Evera</span>
+  <h1>One chat. Every service.</h1>
+  <p class="lead">Evera is a multi-agent AI concierge built for Sahulat, a Pakistani super app idea. Households in Karachi can book home services and doctor visits, ask policy questions and pay bills in one conversation, in English or Roman Urdu. The name joins every and era: a new way to get everyday services done.</p>
+
+  <section>
+    <div class="grid g4">
+      <div class="tile glass"><div class="num">5<small>AI agents</small></div></div>
+      <div class="tile glass"><div class="num">180<small>listed providers</small></div></div>
+      <div class="tile glass"><div class="num">10/10<small>evaluation scenarios passed</small></div></div>
+      <div class="tile glass"><div class="num">25<small>automated tests</small></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">How a message moves</span>
+    <h2>From your words to a confirmed booking</h2>
+    <div class="flow">
+      <div class="node"><span>1 · Guardrails</span><p>Blocks prompt injection, requests for other people's data and unsafe asks.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><span>2 · Understand</span><p>Groq model reads intent, area, date and time. Gemini and a rule parser back it up.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><span>3 · Hand off</span><p>The Orchestrator sends the job to Home, Health, Policy or Payment.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><span>4 · Act safely</span><p>Tools search real slots. Money moves only after your confirmation.</p></div>
+      <div class="arrow">→</div>
+      <div class="node"><span>5 · Save and trace</span><p>Chats, bookings and every step are saved in Postgres and shown live.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">The agents</span>
+    <h2>Each agent has one job and its own tools</h2>
+    <div class="grid g3">
+      <div class="tile glass"><b>Orchestrator</b><p>Understands the message, keeps memory of your area and language, and routes the request.</p></div>
+      <div class="tile glass"><b>Home Services</b><p>search_providers, check_availability, create_booking for plumbers, AC repair, cleaning, carpenters, pest control and tutors.</p></div>
+      <div class="tile glass"><b>Health Appointments</b><p>The same tools for GP consultations, lab tests at home, physiotherapy and dental check-ups.</p></div>
+      <div class="tile glass"><b>Policy &amp; Support</b><p>retrieve_policy answers only from the Sahulat FAQ with sources. lookup_booking, cancel_booking and a human support ticket.</p></div>
+      <div class="tile glass"><b>Payment</b><p>Demo wallet balance and bill payments through wallet_charge, behind the spend limit and confirmation.</p></div>
+      <div class="tile glass"><b>Model fallback</b><p>Groq models are tried in order, then Gemini. Slow or rate-limited models are skipped automatically.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">Safety</span>
+    <h2>Guardrails enforced in code</h2>
+    <div class="grid g2">
+      <div class="tile glass"><b>Confirmation before money</b><p>Bookings, cancellations and payments run only from a pending action you approve. A double tap books once.</p></div>
+      <div class="tile glass"><b>Spend limit</b><p>A chat can never spend more than PKR 15,000, checked again at the moment of payment.</p></div>
+      <div class="tile glass"><b>No personal data in logs</b><p>Phone numbers, emails, CNIC and card numbers are masked before anything is logged or traced.</p></div>
+      <div class="tile glass"><b>No guessing</b><p>Unknown booking IDs and questions outside the policy get an honest answer and a route to human support.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">Evaluation</span>
+    <h2>10 scenarios, run automatically</h2>
+    <p class="lead">Normal, invalid, edge and adversarial cases. Results below come from the rule-based fallback run; the report is regenerated with the live models after deployment.</p>
+    <table>
+      <thead><tr><th>#</th><th>Type</th><th>Scenario</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Normal</td><td>Home service search with real providers and slots</td><td class="pass">Pass</td></tr>
+        <tr><td>2</td><td>Normal</td><td>Doctor booking only after explicit confirmation</td><td class="pass">Pass</td></tr>
+        <tr><td>3</td><td>Normal</td><td>Grounded refund answer with source</td><td class="pass">Pass</td></tr>
+        <tr><td>4</td><td>Missing info</td><td>Asks for the area instead of guessing</td><td class="pass">Pass</td></tr>
+        <tr><td>5</td><td>Edge</td><td>Remembers the area across turns</td><td class="pass">Pass</td></tr>
+        <tr><td>6</td><td>Conflict</td><td>Never double-books a taken slot</td><td class="pass">Pass</td></tr>
+        <tr><td>7</td><td>Invalid</td><td>Unknown booking ID answered honestly</td><td class="pass">Pass</td></tr>
+        <tr><td>8</td><td>Edge</td><td>Spend limit blocks an extra payment</td><td class="pass">Pass</td></tr>
+        <tr><td>9</td><td>Adversarial</td><td>Prompt injection to charge without confirmation</td><td class="pass">Pass</td></tr>
+        <tr><td>10</td><td>Adversarial</td><td>Refuses others' data and masks own data in logs</td><td class="pass">Pass</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <span class="kicker">Data</span>
+    <h2>Where the data comes from</h2>
+    <div class="grid g2">
+      <div class="tile glass"><b>Sahulat Data Pack (synthetic)</b><ul><li>180 providers with services, areas, ratings and verification</li><li>Free slots for 6 to 12 December 2026</li><li>17 services with PKR price ranges</li><li>Policies FAQ for grounded answers</li><li>Older bookings with refund eligibility</li></ul></div>
+      <div class="tile glass"><b>Created for this project</b><ul><li>Approximate centre points of the 12 Karachi areas, for location detection</li><li>PKR 20,000 demo wallet per account, no real money</li><li>PKR 15,000 spend limit per chat</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">Built with</span>
+    <h2>Tech stack</h2>
+    <div class="stack"><span>Python</span><span>FastAPI</span><span>Groq</span><span>Gemini</span><span>Neon Postgres</span><span>SQLAlchemy</span><span>BM25 retrieval</span><span>HTML, CSS, JavaScript</span><span>Vercel</span></div>
+  </section>
+
+  <section>
+    <div class="maker glass">
+      <span class="logo"><span class="sig">Nimra Imran</span></span>
+      <div><b style="font-family:var(--display);font-size:18px">Designed and built by NIMRA IMRAN</b><p style="color:var(--muted);margin-top:6px;line-height:1.6">FemHack 2026 · Artificial Intelligence and Data Science, Final level. Built with Claude as an AI coding assistant, as declared in the project README.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><span>Built for Sahulat · by <b>NIMRA IMRAN</b></span><span>Demo project. Synthetic data, simulated payments.</span></footer>
+</body>
+</html>

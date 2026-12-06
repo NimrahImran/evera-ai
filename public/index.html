@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evera — One chat. Every service.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/evera.css">
+<meta name="description" content="Evera: one chat for every service. A multi-agent AI concierge built for Sahulat by Nimra Imran.">
+<style>
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---------- background ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg .hex{position:absolute;inset:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16.2v32.4L28 64.8 0 48.6V16.2zM28 64.8l28 16.2v32.4M28 64.8L0 81v32.4' fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 30%,transparent 80%)}
+.bg .glow{position:absolute;left:50%;top:58%;width:900px;height:900px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,var(--glow) 0%,transparent 62%);filter:blur(20px);transition:background 1.2s var(--ease)}
+.bg .glow2{position:absolute;right:-10%;top:-20%;width:700px;height:700px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent-2) 35%,transparent) 0%,transparent 65%);opacity:.5;transition:background 1.2s var(--ease)}
+canvas#particles{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* ---------- nav ---------- */
+nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  max-width:1240px;margin:0 auto;padding:26px 32px}
+
+.links{display:flex;gap:34px;font-size:14px;color:var(--muted)}
+.links a{transition:color .2s}.links a:hover,.links a.on{color:var(--ink)}
+.nav-cta{display:flex;gap:10px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.25)}
+.btn.solid{background:var(--accent);color:#111;border-color:transparent;font-weight:600}
+.btn.solid:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:5;max-width:1240px;margin:0 auto;padding:10px 32px 0;min-height:calc(100vh - 90px);
+  display:grid;grid-template-columns:1fr;place-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);backdrop-filter:blur(6px)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);transition:background 1.2s}
+h1{font-family:Sora,Inter,system-ui,sans-serif;font-weight:600;font-size:clamp(44px,6.6vw,92px);line-height:1.02;letter-spacing:-.035em;text-align:center;margin-top:22px}
+h1 .grad{background:linear-gradient(100deg,var(--ink) 10%,var(--accent) 60%,var(--ink) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.tagline{position:relative;z-index:6;margin-top:14px;text-align:center;color:var(--muted);font-size:17px}
+.tagline b{color:var(--ink);font-weight:500}
+
+.stage{position:relative;width:100%;height:min(56vh,560px);margin-top:4px;margin-bottom:28px}
+.agent{position:absolute;left:50%;bottom:0;width:min(520px,62vh);aspect-ratio:1;transform:translateX(-50%);perspective:1200px}
+.agent .float{width:100%;height:100%;animation:float 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.agent img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.96) translateY(14px);
+  transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s;filter:blur(6px);
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
+.agent img.on{opacity:1;transform:none;filter:drop-shadow(0 30px 60px var(--glow)) blur(0)}
+.agent .ring{position:absolute;left:50%;top:44%;width:78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg);
+  border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 0 40px -6px var(--accent);opacity:.55;transition:border-color 1.2s,box-shadow 1.2s}
+.agent .ring.r2{width:92%;opacity:.25;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg)}}
+
+/* bubbles */
+.bubble{position:absolute;z-index:6;padding:16px 18px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.bubble.hide{opacity:0;transform:translateY(10px) scale(.98)}
+.b-main{left:2%;top:12%;width:290px}
+.b-main .tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);transition:color 1.2s}
+.b-main .tag svg{width:15px;height:15px}
+.b-main h3{font-family:Sora,Inter,system-ui,sans-serif;font-weight:600;font-size:22px;letter-spacing:-.02em;margin:8px 0 6px}
+.b-main p{font-size:13.5px;line-height:1.55;color:#C9CAD1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#DADBE0;background:rgba(0,0,0,.2)}
+.b-tool{right:4%;top:18%;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.b-tool .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);transition:all 1.2s}
+.b-tool .dot svg{width:17px;height:17px}
+.b-tool small{display:block;font-size:11px;color:var(--muted)}
+.b-tool strong{font-size:13.5px;font-weight:500}
+.b-say{right:9%;top:38%;max-width:250px;font-size:13px;line-height:1.5;color:#E6E6EA;border-radius:18px 18px 4px 18px}
+.b-say small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+
+/* bottom row */
+.bottom{position:absolute;left:0;right:0;bottom:34px;z-index:7;display:flex;justify-content:space-between;align-items:flex-end;padding:0 2%}
+.intro{max-width:320px}
+.intro p{font-size:14.5px;line-height:1.6;color:#C9CAD1;padding-left:16px;border-left:2px solid var(--accent);transition:border-color 1.2s}
+.intro .btn{margin-top:18px;padding:13px 22px}
+.stats{position:absolute;right:1%;bottom:96px;display:flex;gap:26px;text-align:right}
+.stat strong{display:block;font-family:Sora,Inter,system-ui,sans-serif;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* agent switcher */
+.switch{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:8;display:flex;gap:8px;padding:8px;border-radius:999px;
+  background:rgba(10,11,14,.6);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.switch button{position:relative;overflow:hidden;border:0;background:rgba(255,255,255,.06);color:var(--muted);font:500 12px Inter;padding:8px 14px;border-radius:999px;cursor:pointer;transition:color .3s}
+.switch button.on{color:#fff;background:rgba(255,255,255,.1)}
+.switch button .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent)}
+.switch button.on .bar{animation:fill 5s linear forwards}
+@keyframes fill{to{width:100%}}
+.paused .switch button.on .bar{animation-play-state:paused}
+
+/* chat fab */
+.fab{position:fixed;right:28px;bottom:28px;z-index:20;display:flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;border-radius:999px;
+  background:var(--accent);color:#111;font-weight:600;font-size:14px;box-shadow:0 18px 40px -12px var(--accent);transition:all .3s var(--ease)}
+.fab:hover{transform:translateY(-2px)}
+.fab svg{width:20px;height:20px}
+.fab::before{content:"";position:absolute;inset:-6px;border-radius:999px;border:1px solid var(--accent);opacity:.5;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{to{inset:-16px;opacity:0}}
+.credit{margin-top:14px;font-size:12px;color:#6F717A}
+.credit b{color:#9C9EA6;font-weight:500}
+
+@media (max-width:980px){
+  nav{padding:20px}
+  .nav-cta .ghost{display:none}
+  .hero{padding:0 20px;min-height:auto}
+  h1{margin-top:16px}
+  .tagline{font-size:15px}
+  .eyebrow{font-size:10.5px;letter-spacing:.08em}
+  .stage{height:auto;margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:110px}
+  .agent{position:relative;left:auto;transform:none;width:min(360px,86vw)}
+  .b-tool,.b-say,.stats{display:none}
+  .b-main{position:relative;left:auto;top:auto;width:100%;max-width:420px;margin-top:-40px}
+  .bg{position:fixed}
+  .switch{position:relative;left:auto;bottom:auto;transform:none;flex-wrap:wrap;justify-content:center;border-radius:20px;order:3}
+  .bottom{position:relative;bottom:auto;padding:0;justify-content:center;text-align:center;order:4}
+  .intro{max-width:420px}
+  .intro p{border:0;padding:0}
+  .fab{right:16px;bottom:16px;padding:14px}
+  .fab span{display:none}
+}
+
+.menu{display:none;background:transparent;border:1px solid var(--line);border-radius:12px;width:42px;height:42px;place-items:center;cursor:pointer}
+.m-only{display:none}
+section.block{position:relative;z-index:5;max-width:1180px;margin:0 auto;padding:110px 32px 20px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);transition:color 1.2s}
+.block h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;margin:12px 0 14px;line-height:1.08}
+.block .lead{color:var(--muted);font-size:16px;max-width:620px;line-height:1.65}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:44px}
+.member{border-radius:22px;padding:18px 18px 20px;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.member:hover{transform:translateY(-6px);border-color:var(--c)}
+.member .pic{aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%);display:grid;place-items:end center;overflow:hidden}
+.member img{width:96%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));transition:transform .6s var(--ease)}
+.member:hover img{transform:scale(1.06) rotate(-2deg)}
+.member h3{font-family:var(--display);font-size:17px;font-weight:600;margin:14px 0 6px}
+.member p{font-size:13px;color:var(--muted);line-height:1.55}
+.member .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.step{border-radius:22px;padding:26px}
+.step .n{font-family:var(--display);font-size:13px;color:var(--accent);border:1px solid var(--line-2);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;transition:color 1.2s}
+.step h3{font-family:var(--display);font-size:19px;font-weight:600;margin:18px 0 8px}
+.step p{color:var(--muted);font-size:14px;line-height:1.6}
+.step .say{margin-top:16px;font-size:13px;padding:10px 14px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.05);color:#DCDDE2}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.trust div{border-radius:18px;padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.trust b{display:block;font-family:var(--display);font-size:15px;margin-bottom:6px}
+.trust span{font-size:13px;color:var(--muted);line-height:1.55}
+.cta{margin:90px auto 0;max-width:1180px;padding:0 32px;position:relative;z-index:5}
+.cta .box{border-radius:28px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+.cta .box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,var(--glow),transparent 60%)}
+.cta h2{font-family:var(--display);font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;position:relative}
+.cta p{color:var(--muted);margin:12px 0 26px;position:relative}
+footer{position:relative;z-index:5;max-width:1180px;margin:70px auto 0;padding:28px 32px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px}
+footer b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+footer nav{all:unset;display:flex;gap:22px}
+@media (max-width:1100px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){
+  .menu{display:grid}
+  .nav-cta .solid{display:none}
+  .links{position:absolute;top:76px;left:16px;right:16px;flex-direction:column;gap:4px;padding:12px;border-radius:20px;background:rgba(17,18,23,.96);border:1px solid var(--line);backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;transform:translateY(-8px);transition:all .3s var(--ease);display:flex!important;z-index:30}
+  .links.open{opacity:1;pointer-events:auto;transform:none}
+  .links a{padding:12px 14px;border-radius:12px;font-size:15px}
+  .links a:hover{background:rgba(255,255,255,.05)}
+  .m-only{display:inline-flex;margin-top:6px}
+  .logo .sig{font-size:40px}
+  section.block{padding:80px 20px 10px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.trust{grid-template-columns:1fr}
+  .cta{padding:0 20px}.cta .box{padding:40px 22px}
+  footer{padding:24px 20px 100px;flex-direction:column;align-items:flex-start}
+}
+@media (max-width:420px){.team{grid-template-columns:1fr 1fr;gap:10px}.member{padding:12px}.member p{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="hex"></div><div class="glow2"></div><div class="glow"></div></div>
+<canvas id="particles"></canvas>
+
+<nav>
+  <a href="index.html" class="logo" aria-label="Evera home"><span class="sig">Evera</span><span class="sub">Concierge</span></a>
+  <div class="links" id="links"><a href="index.html" class="on">Home</a><a href="#team">Agents</a><a href="#how">How it works</a><a href="about.html">About</a>
+    <a class="btn ghost m-only" href="chat.html?auth=login">Sign in</a></div>
+  <div class="nav-cta"><a class="btn ghost" href="chat.html?auth=login">Sign in</a><a class="btn solid" href="chat.html">Start chatting</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</nav>
+
+<main class="hero" id="hero">
+  <div style="text-align:center;width:100%">
+    <span class="eyebrow"><i></i>Multi-agent concierge · built for Sahulat</span>
+    <h1>Meet Evera, your<br><span class="grad">everyday concierge</span></h1>
+    <p class="tagline"><b>One chat. Every service.</b> Book home services and doctors, ask policy questions, pay bills.</p>
+  </div>
+
+  <section class="stage" id="agents">
+    <div class="agent" id="agent">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="float" id="tilt">
+        <img src="assets/agents/orchestrator.webp" alt="Evera Orchestrator agent" class="on">
+        <img src="assets/agents/home.webp" alt="Evera Home Services agent">
+        <img src="assets/agents/health.webp" alt="Evera Health Appointments agent">
+        <img src="assets/agents/policy.webp" alt="Evera Policy and Support agent">
+        <img src="assets/agents/payment.webp" alt="Evera Payment agent">
+      </div>
+    </div>
+
+    <div class="bubble b-main" id="bMain">
+      <span class="tag" id="tag"></span>
+      <h3 id="name"></h3>
+      <p id="desc"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="bubble b-tool" id="bTool">
+      <span class="dot" id="toolIcon"></span>
+      <div><small>Now running</small><strong id="tool"></strong></div>
+    </div>
+    <div class="bubble b-say" id="bSay"><small>You</small><span id="say"></span></div>
+
+    <div class="bottom">
+      <div class="intro">
+        <p>Five AI agents work as one team. Every booking and payment waits for your clear "yes", and every step is traced.</p>
+        <a class="btn solid" href="chat.html">Start chatting <span aria-hidden="true">→</span></a>
+        <div class="credit">Built for Sahulat · by <b>NIMRA IMRAN</b></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>180</strong><span>providers</span></div>
+        <div class="stat"><strong>5</strong><span>AI agents</span></div>
+        <div class="stat"><strong>12</strong><span>Karachi areas</span></div>
+      </div>
+    </div>
+
+    <div class="switch" id="switch"></div>
+  </section>
+</main>
+
+<section class="block" id="team">
+  <span class="kicker">The team</span>
+  <h2>Five agents. One conversation.</h2>
+  <p class="lead">You talk to Evera. Behind the scenes the Orchestrator hands each request to the right specialist, and you see every step.</p>
+  <div class="team">
+    <article class="member glass" style="--c:#C9A35C"><div class="pic"><img src="assets/agents/orchestrator.webp" alt="" loading="lazy"></div><span class="k">Routes</span><h3>Orchestrator</h3><p>Understands you, remembers your area and hands off the job.</p></article>
+    <article class="member glass" style="--c:#E3A6B4"><div class="pic"><img src="assets/agents/home.webp" alt="" loading="lazy"></div><span class="k">Books</span><h3>Home Services</h3><p>Plumbers, electricians, AC repair, cleaning and tutors.</p></article>
+    <article class="member glass" style="--c:#8EC5F0"><div class="pic"><img src="assets/agents/health.webp" alt="" loading="lazy"></div><span class="k">Cares</span><h3>Health</h3><p>GP visits, lab tests at home, physio and dental.</p></article>
+    <article class="member glass" style="--c:#B7A2E3"><div class="pic"><img src="assets/agents/policy.webp" alt="" loading="lazy"></div><span class="k">Answers</span><h3>Policy &amp; Support</h3><p>Refunds and rules from the real policy, plus human help.</p></article>
+    <article class="member glass" style="--c:#9FD3C4"><div class="pic"><img src="assets/agents/payment.webp" alt="" loading="lazy"></div><span class="k">Protects</span><h3>Payment</h3><p>Pays only after your yes, inside a safe spend limit.</p></article>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <span class="kicker">How it works</span>
+  <h2>Ask. Confirm. Done.</h2>
+  <p class="lead">Write the way you speak, in English or Roman Urdu. Evera finds real providers with free slots and never charges without asking.</p>
+  <div class="steps">
+    <div class="step glass"><span class="n">1</span><h3>Ask in your words</h3><p>Evera picks up the service, area, day and time from one message.</p><div class="say">DHA mein kal subah AC repair chahiye</div></div>
+    <div class="step glass"><span class="n">2</span><h3>Pick a verified provider</h3><p>Top-rated, verified providers in your area, with their real free slots.</p><div class="say">Kiran Zaidi · 4.5 · Mon 5:00 PM</div></div>
+    <div class="step glass"><span class="n">3</span><h3>Confirm and relax</h3><p>One tap confirms. Your booking, receipt and history stay saved in your account.</p><div class="say">Booked · EVN5E4ZC · PKR 2,500</div></div>
+  </div>
+  <div class="trust">
+    <div><b>Confirm first</b><span>No booking or payment happens before your clear yes.</span></div>
+    <div><b>Spend limit</b><span>Each chat is capped at PKR 15,000 for safety.</span></div>
+    <div><b>Private by design</b><span>Phone numbers and emails are masked in every log.</span></div>
+    <div><b>Grounded answers</b><span>Policy replies come only from the Sahulat policy, with the source.</span></div>
+  </div>
+</section>
+
+<section class="cta"><div class="box glass">
+  <h2>Your next booking is one message away.</h2>
+  <p>Demo wallet included. No real money, no card needed.</p>
+  <a class="btn solid" href="chat.html">Start chatting <span aria-hidden="true">→</span></a>
+</div></section>
+
+<footer>
+  <a href="index.html" class="logo sm"><span class="sig">Evera</span></a>
+  <span>Built for Sahulat · by <b>NIMRA IMRAN</b> · FemHack 2026</span>
+  <nav><a href="chat.html">Chat</a><a href="about.html">About</a></nav>
+</footer>
+
+
+<a class="fab" href="chat.html" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+  <span>Chat with Evera</span>
+</a>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.onclick=()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+const ICONS = {
+  brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
+  pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+};
+const AGENTS = [
+  {key:'Orchestrator', icon:'brain', accent:'#C9A35C', accent2:'#2F5D57', glow:'rgba(201,163,92,.30)',
+   name:'Orchestrator', desc:'The brain. Reads your message, remembers your area and hands the job to the right specialist.',
+   chips:['Intent parsing','Memory','Handoffs','Guardrails'], tool:'handoff → Home Services', say:'DHA mein kal subah AC repair chahiye'},
+  {key:'Home', icon:'home', accent:'#E3A6B4', accent2:'#5E1F33', glow:'rgba(142,58,85,.42)',
+   name:'Home Services', desc:'Plumbers, electricians, AC repair, deep cleaning and home tutors, booked from real free slots.',
+   chips:['Provider search','Live slots','Booking'], tool:'search_providers · DHA', say:'Need a plumber in Clifton tomorrow'},
+  {key:'Health', icon:'pulse', accent:'#8EC5F0', accent2:'#1E2A38', glow:'rgba(142,197,240,.30)',
+   name:'Health Appointments', desc:'GP visits, lab tests at home, physiotherapy and dental check-ups with verified doctors.',
+   chips:['Doctors','Lab at home','Physio'], tool:'check_availability · 9 Dec', say:'Clifton mein GP appointment, 9 Dec subah'},
+  {key:'Policy', icon:'shield', accent:'#B7A2E3', accent2:'#5B3F7A', glow:'rgba(156,132,201,.34)',
+   name:'Policy & Support', desc:'Answers only from the Sahulat policy with sources, and opens a human ticket for complaints.',
+   chips:['Grounded answers','Refunds','Human handoff'], tool:'retrieve_policy · Refunds', say:'Agar plumber na aaye to refund milega?'},
+  {key:'Payment', icon:'lock', accent:'#E9E2D3', accent2:'#2F5D57', glow:'rgba(111,181,165,.32)',
+   name:'Payment', desc:'Pays bookings and bills from your Evera wallet, only after you confirm, within a safe spend limit.',
+   chips:['Confirm first','Spend limit','Receipts'], tool:'wallet_charge · confirmed', say:'Bijli ka bill 3,500 pay karo'}
+];
+
+const root = document.documentElement, imgs = [...document.querySelectorAll('#tilt img')];
+const sw = document.getElementById('switch');
+const $ = id => document.getElementById(id);
+let current = 0, timer = null;
+
+AGENTS.forEach((a,i)=>{
+  const b = document.createElement('button');
+  b.innerHTML = `${a.key}<span class="bar"></span>`;
+  b.onclick = () => show(i, true);
+  sw.appendChild(b);
+});
+
+function show(i, manual){
+  current = i;
+  const a = AGENTS[i];
+  root.style.setProperty('--accent', a.accent);
+  root.style.setProperty('--accent-2', a.accent2);
+  root.style.setProperty('--glow', a.glow);
+  imgs.forEach((im,k)=>im.classList.toggle('on', k===i));
+  [...sw.children].forEach((b,k)=>{ b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on', k===i); });
+  const cards = [$('bMain'),$('bTool'),$('bSay')];
+  cards.forEach(c=>c.classList.add('hide'));
+  setTimeout(()=>{
+    $('tag').innerHTML = ICONS[a.icon] + `Agent ${i+1} of ${AGENTS.length}`;
+    $('name').textContent = a.name;
+    $('desc').textContent = a.desc;
+    $('chips').innerHTML = a.chips.map(c=>`<span class="chip">${c}</span>`).join('');
+    $('toolIcon').innerHTML = ICONS[a.icon];
+    $('tool').textContent = a.tool;
+    $('say').textContent = a.say;
+    cards.forEach((c,k)=>setTimeout(()=>c.classList.remove('hide'), k*120));
+  }, 380);
+  clearTimeout(timer);
+  timer = setTimeout(()=>show((current+1)%AGENTS.length), 5000);
+}
+show(0);
+
+/* pause rotation while hovering the stage */
+const stage = $('agents');
+stage.addEventListener('mouseenter',()=>{clearTimeout(timer);document.body.classList.add('paused')});
+stage.addEventListener('mouseleave',()=>{document.body.classList.remove('paused');timer=setTimeout(()=>show((current+1)%AGENTS.length),2500)});
+
+/* 3D tilt that follows the mouse */
+const tilt = $('tilt');
+window.addEventListener('pointermove',e=>{
+  const x = e.clientX/innerWidth - .5, y = e.clientY/innerHeight - .5;
+  tilt.style.transform = `rotateY(${x*14}deg) rotateX(${-y*8}deg)`;
+});
+
+/* floating particles in the agent colour */
+const cv = $('particles'), ctx = cv.getContext('2d');
+let W,H,P=[];
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'}
+size(); addEventListener('resize',size);
+for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,s:Math.random()*.0006+.0002,o:Math.random()*.6+.2});
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  const c = getComputedStyle(root).getPropertyValue('--accent').trim();
+  ctx.fillStyle = c;
+  P.forEach(p=>{p.y-=p.s;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+    ctx.globalAlpha=p.o*(.4+.6*Math.sin(p.y*Math.PI));ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r*devicePixelRatio,0,7);ctx.fill()});
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

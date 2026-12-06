@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.py": { "includeFiles": "api/**", "maxDuration": 60 }
+  }
+}
