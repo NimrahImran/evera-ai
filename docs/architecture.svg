@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Inter,Arial,sans-serif">
+<rect width="900" height="560" fill="#0B0C10"/>
+<text x="30" y="40" fill="#F3F1EC" font-size="20" font-weight="700">Evera architecture</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A8C95"/></marker></defs>
+<g fill="none" stroke="#8A8C95" stroke-width="1.5" marker-end="url(#a)">
+<path d="M450 100V126"/><path d="M450 182V208"/><path d="M590 236H640"/><path d="M450 264V290"/>
+<path d="M120 300V324"/><path d="M340 300V324"/><path d="M560 300V324"/><path d="M780 300V324"/>
+<path d="M450 410V436"/></g>
+<path d="M120 300H780" stroke="#8A8C95" stroke-width="1.5"/>
+<g font-size="14" fill="#F3F1EC" text-anchor="middle">
+<rect x="300" y="60" width="300" height="40" rx="10" fill="#15161C" stroke="#3A3B44"/><text x="450" y="85">User · English / Roman Urdu</text>
+<rect x="250" y="126" width="400" height="56" rx="10" fill="#15161C" stroke="#3A3B44"/><text x="450" y="150">Web app (HTML/CSS/JS on Vercel)</text><text x="450" y="170" font-size="12" fill="#A7A9B2">chat · confirm buttons · history · Behind the scenes</text>
+<rect x="310" y="208" width="280" height="56" rx="10" fill="#2A2312" stroke="#C9A35C" stroke-width="2"/><text x="450" y="232">Orchestrator (FastAPI)</text><text x="450" y="252" font-size="12" fill="#E6C98F">guardrails · memory · handoff</text>
+<rect x="640" y="208" width="230" height="56" rx="10" fill="#15161C" stroke="#3A3B44"/><text x="755" y="232">LLM chain</text><text x="755" y="252" font-size="12" fill="#A7A9B2">Groq → Gemini → rules</text>
+<rect x="30" y="324" width="180" height="86" rx="10" fill="#15161C" stroke="#E3A6B4"/><text x="120" y="350">Home Services</text><text x="120" y="372" font-size="11" fill="#A7A9B2">search_providers</text><text x="120" y="390" font-size="11" fill="#A7A9B2">check_availability · booking</text>
+<rect x="250" y="324" width="180" height="86" rx="10" fill="#15161C" stroke="#8EC5F0"/><text x="340" y="350">Health</text><text x="340" y="372" font-size="11" fill="#A7A9B2">search_providers</text><text x="340" y="390" font-size="11" fill="#A7A9B2">check_availability · booking</text>
+<rect x="470" y="324" width="180" height="86" rx="10" fill="#15161C" stroke="#B7A2E3"/><text x="560" y="350">Policy &amp; Support</text><text x="560" y="372" font-size="11" fill="#A7A9B2">retrieve_policy (BM25)</text><text x="560" y="390" font-size="11" fill="#A7A9B2">lookup · cancel · ticket</text>
+<rect x="690" y="324" width="180" height="86" rx="10" fill="#15161C" stroke="#9FD3C4"/><text x="780" y="350">Payment</text><text x="780" y="372" font-size="11" fill="#A7A9B2">spend limit · confirm</text><text x="780" y="390" font-size="11" fill="#A7A9B2">wallet_charge</text>
+<rect x="30" y="436" width="840" height="34" rx="10" fill="#1C1D24" stroke="#3A3B44"/><text x="450" y="458" font-size="13">Guardrails in code: confirmation first · PKR 15,000 spend limit · PII masking · unsafe refusal</text>
+<rect x="30" y="490" width="270" height="50" rx="10" fill="#15161C" stroke="#3A3B44"/><text x="165" y="512">Sahulat Data Pack</text><text x="165" y="530" font-size="11" fill="#A7A9B2">providers · slots · FAQ · lookup</text>
+<rect x="315" y="490" width="270" height="50" rx="10" fill="#15161C" stroke="#3A3B44"/><text x="450" y="512">Neon Postgres</text><text x="450" y="530" font-size="11" fill="#A7A9B2">users · chats · bookings · wallet · traces</text>
+<rect x="600" y="490" width="270" height="50" rx="10" fill="#15161C" stroke="#3A3B44"/><text x="735" y="512">Logs and traces</text><text x="735" y="530" font-size="11" fill="#A7A9B2">PII masked · shown in UI</text>
+</g></svg>

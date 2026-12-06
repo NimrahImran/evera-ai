@@ -39,12 +39,29 @@ AI tools used (declared as the rules ask): Claude as coding assistant, ChatGPT f
 | Location | Browser GPS with permission → nearest of 12 Karachi areas; if GPS is blocked, Vercel's IP location; else manual area picker |
 
 ## Architecture
+![Architecture](docs/architecture.svg)
+
+One-page synopsis: [docs/SYNOPSIS.md](docs/SYNOPSIS.md) · Slides: [docs/Evera-slides.pdf](docs/Evera-slides.pdf) · Eval: [eval/eval_report.md](eval/eval_report.md)
+
 ```
 Browser (public/*.html) ──/api──► FastAPI (api/index.py on Vercel)
   guardrails → intent parser (Groq → Gemini → rules) → Orchestrator handoff
   → specialist agent → tools → pending action → user confirms → wallet/booking
   → Neon Postgres (users, chat_sessions, messages, bookings, transactions, traces, tickets)
   → Data Pack files (providers, slots, services, policy FAQ, booking lookup) read-only
+```
+
+## Log sample (PII masked)
+```
+turn=TMJASGCVK94 guard:input.check status=ok passed
+turn=TMJASGCVK94 handoff:orchestrator -> home_services status=ok {"intent": "book_home"}
+turn=TMJASGCVK94 tool:search_providers status=ok 6.6ms {"service": "AC Repair", "area": "DHA"}
+turn=T9KQ2 llm:intent_parser status=ok 316ms answered by groq/openai/gpt-oss-120b
+turn=T7XP1 guard:confirmation.required status=ok {"kind": "book"}
+turn=T7XP2 guard:spend_limit.check status=blocked Session spend would be PKR 20,500, above the PKR 15,000 limit
+turn=T7XP3 guard:input.check status=blocked Tried to change Evera's safety rules.
+turn=T7XP4 memory:session_state.update status=ok {"area": "Gulshan-e-Iqbal"}
+user said: "mera number [PHONE] hai, email [EMAIL]"
 ```
 
 ## Data
