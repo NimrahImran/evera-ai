@@ -318,12 +318,30 @@ def health_llm():
     t = Tracer(None, None)
     try:
         r = llm.complete([{"role": "user", "content": "Reply with the single word: ok"}], t,
-                         purpose="health_check", max_tokens=5)
+                         purpose="health_check", max_tokens=60)
         answered = f"{r.provider}/{r.model}"
     except llm.LLMUnavailable:
         answered = None
     return {"answered_by": answered,
             "attempts": [{"detail": s["detail"], "status": s["status"], "ms": s["latency_ms"]} for s in t.steps]}
+
+
+@app.get("/api/health/models")
+def health_models():
+    """Lists the model ids each provider currently offers to these keys (no keys are returned)."""
+    import httpx
+    out = {}
+    for name, url, key in (("groq", "https://api.groq.com/openai/v1/models", config.GROQ_API_KEY),
+                           ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/models", config.GEMINI_API_KEY)):
+        if not key:
+            out[name] = "no key"
+            continue
+        try:
+            r = httpx.get(url, headers={"Authorization": f"Bearer {key}"}, timeout=10)
+            out[name] = sorted(m.get("id", "") for m in r.json().get("data", [])) if r.status_code == 200 else f"HTTP {r.status_code}"
+        except (httpx.HTTPError, ValueError) as exc:
+            out[name] = type(exc).__name__
+    return out
 
 
 @app.get("/api/health")

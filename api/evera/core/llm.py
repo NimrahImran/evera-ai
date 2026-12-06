@@ -76,10 +76,13 @@ def complete(messages: list[dict], tracer: Tracer, *, purpose: str,
                 continue
             t0 = time.perf_counter()
             try:
-                resp = client.post(url, headers={"Authorization": f"Bearer {key}"}, json={
-                    "model": model, "messages": messages,
-                    "temperature": temperature, "max_tokens": max_tokens,
-                }, timeout=min(config.LLM_TIMEOUT_SECONDS, remaining))
+                body = {"model": model, "messages": messages, "temperature": temperature,
+                        "max_tokens": max_tokens}
+                if provider == "groq" and ("gpt-oss" in model or "qwen3" in model):
+                    body["reasoning_effort"] = "low"
+                    body["max_tokens"] = max_tokens + 400
+                resp = client.post(url, headers={"Authorization": f"Bearer {key}"}, json=body,
+                                   timeout=min(config.LLM_TIMEOUT_SECONDS, remaining))
                 ms = (time.perf_counter() - t0) * 1000
                 if resp.status_code == 429:
                     retry = _retry_after(resp)
