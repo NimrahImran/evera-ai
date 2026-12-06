@@ -21,4 +21,4 @@ Evera is one chat backed by an Orchestrator plus four specialist agents: the Orc
 | No PII in logs | Yes | Masked, tested |
 | Reply time | ~5 s | Groq ≈ 0.3 s per model call |
 
-Live: https://evera-concierge.vercel.app
+Live: https://evera-ai.vercel.app
