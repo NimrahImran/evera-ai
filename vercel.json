@@ -1,6 +1,33 @@
 {
   "outputDirectory": "public",
   "functions": {
-    "api/index.py": { "includeFiles": "api/**", "maxDuration": 60 }
-  }
+    "api/index.py": {
+      "includeFiles": "api/**",
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "evera-concierge.vercel.app"
+        }
+      ],
+      "destination": "https://evera-ai.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "evera-ai-wheat.vercel.app"
+        }
+      ],
+      "destination": "https://evera-ai.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
 }
