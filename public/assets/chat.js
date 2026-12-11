@@ -154,8 +154,7 @@ async function detectLocation() {
     const ip = await api("/location/ip");               // fallback when GPS is blocked or unavailable
     if (S.area) return;
     setArea(null);
-    toast(ip.message || "Choose your area to see nearby providers.");
-    if (!inner.querySelector(".msg")) areaPanel();
+    toast("Tap \"Choose area\" at the top, or just tell Evera your area in the chat.");
   } catch { setArea(null); }
 }
 function areaPanel() {

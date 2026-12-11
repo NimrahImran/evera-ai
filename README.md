@@ -66,6 +66,11 @@ turn=T7XP4 memory:session_state.update status=ok {"area": "Gulshan-e-Iqbal"}
 user said: "mera number [PHONE] hai, email [EMAIL]"
 ```
 
+## Share preview
+Links to the site show a preview card on WhatsApp, LinkedIn, X and Facebook (Open Graph + Twitter tags, `public/og-image.jpg`, 1200×630).
+
+![Share card](public/og-image.jpg)
+
 ## Data
 From the provided **Sahulat Data Pack**: providers.json, provider_availability.csv, services.csv,
 sahulat_policies_faq.md, bookings_lookup.xlsx (converted to JSON).
