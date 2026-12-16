@@ -7,9 +7,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found · Evera</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>
+<link rel="icon" href="/icon-192.png" type="image/svg+xml"></head>
 <body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0A0B0E;color:#F3F1EC;font-family:Inter,system-ui,sans-serif;text-align:center">
-<div><img src="/favicon.svg" alt="" width="56" height="56"><h1 style="font-size:32px;margin:18px 0 8px">This page doesn't exist</h1>
+<div><img src="/icon-192.png" alt="" width="56" height="56"><h1 style="font-size:32px;margin:18px 0 8px">This page doesn't exist</h1>
 <p style="color:#A7A9B2;margin:0 0 24px">The link may be wrong or the page has moved.</p>
 <a href="/" style="background:#C9A35C;color:#111;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600">Back to Evera</a></div>
 </body></html>""".encode()

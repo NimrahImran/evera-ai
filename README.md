@@ -66,6 +66,15 @@ turn=T7XP4 memory:session_state.update status=ok {"area": "Gulshan-e-Iqbal"}
 user said: "mera number [PHONE] hai, email [EMAIL]"
 ```
 
+## Brand identity
+
+Logo, colours, agent palette, typography and mockups for Evera.
+
+![Evera stationery](docs/brand/mockup-stationery.jpg)
+![Evera billboard](docs/brand/mockup-billboard.jpg)
+
+Full case study: [Evera Brand Identity (PDF)](docs/brand/Evera-Brand-Identity-Case-Study.pdf)
+
 ## Share preview
 Links to the site show a preview card on WhatsApp, LinkedIn, X and Facebook (Open Graph + Twitter tags, `public/og-image.jpg`, 1200×630).
 
